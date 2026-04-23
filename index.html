@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>The 50/50 Experiment | Explore Randomness, Streaks & Edge</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, interactive-widget=resizes-content">
+    <meta name="description" content="What does randomness really look like? Set probabilities, run massive simulations, and watch real outcomes converge in real time.">
+    <meta name="author" content="Michael Schwartz">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="The 50/50 Experiment">
+    <meta name="theme-color" content="#13171f">
+    <meta name="apple-mobile-web-app-title" content="The 50/50 Experiment | Explore Randomness, Streaks & Edge">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="msapplication-starturl" content="./index.html">
+    <meta name="msapplication-navbutton-color" content="#13171f">
+    <meta property="og:url" content="https://michaelsboost.com/5050/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="The 50/50 Experiment | Explore Randomness, Streaks & Edge" />
+    <meta property="og:description" content="What does randomness really look like? Set probabilities, run massive simulations, and watch real outcomes converge in real time." />
+    <link rel="manifest" href="manifest.json">
+    <link rel="shortcut icon" type="image/x-icon" href="imgs/logo.svg">
+    <link rel="icon" type="image/svg+xml" href="imgs/logo.svg" />
+    <link rel="apple-touch-icon" href="imgs/logo.svg">
+    <link rel="stylesheet" href="dist/bundle.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  </head>
+  <body>
+    <div x-data="fiftyFiftyExperiment()" x-init="initExperiment()" class="absolute inset-0 p-4 md:p-6 mx-auto overflow-x-hidden">
+      
+      <!-- Header -->
+      <div class="text-center mb-8">
+        <div class="inline-block px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-mono mb-4">
+          🧪 INTERACTIVE EXPERIMENT
+        </div>
+        <h1 class="text-4xl md:text-5xl font-black text-white mb-3 tracking-tight">
+          <span class="bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-400 bg-clip-text text-transparent">
+            The 50/50 Experiment
+          </span>
+        </h1>
+        <p class="text-slate-400 max-w-xl mx-auto text-sm">
+          Set any probability. Run trials. Watch randomness behave.
+        </p>
+      </div>
+
+      <!-- Probability Selector -->
+      <div class="glass-panel rounded-2xl p-5 mb-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+          <div class="text-xs text-slate-500 font-mono">🎯 TARGET PROBABILITY</div>
+          <div class="flex items-center gap-3">
+            <span class="text-sm text-slate-400">Win chance:</span>
+            <div class="relative">
+              <input type="number" x-model.number="probability" @input="updateProbabilityFromInput" min="1" max="99" class="w-24 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-slate-200 font-mono text-center focus:outline-none focus:border-amber-500">
+              <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 text-sm">%</span>
+            </div>
+          </div>
+        </div>
+        
+        <input type="range" x-model="probability" min="1" max="99" step="1" class="w-full mb-3">
+        
+        <div class="flex justify-between text-[10px] text-slate-500 px-1">
+          <span>1%</span>
+          <span>25%</span>
+          <span class="text-emerald-400">50%</span>
+          <span class="text-amber-400">55%</span>
+          <span class="text-rose-400">60%</span>
+          <span>75%</span>
+          <span>99%</span>
+        </div>
+        
+        <div class="mt-3 text-xs text-slate-400 text-center">
+          Current: <span class="text-amber-400 font-bold" x-text="probability + '%'"></span>
+          <span x-show="probability === 50"> — True randomness</span>
+          <span x-show="probability !== 50"> — Comparing bias vs. true 50/50</span>
+        </div>
+      </div>
+
+      <!-- Main Experiment Area -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-8">
+        
+        <!-- LEFT: Trial Zone -->
+        <div class="lg:col-span-1 glass-panel rounded-2xl p-6 text-center">
+          <div class="text-xs text-slate-500 mb-2 font-mono">🔬 RUN TRIALS</div>
+          
+          <div x-ref="outcomeBox" class="cursor-pointer mb-6 inline-block" @click="runBatch(1)">
+            <div class="w-32 h-32 rounded-full flex items-center justify-center text-6xl font-black shadow-2xl transition-all" :class="lastResult === 1 ? 'bg-gradient-to-br from-emerald-500 to-emerald-700' : (lastResult === 0 ? 'bg-gradient-to-br from-rose-500 to-rose-700' : 'bg-gradient-to-br from-slate-700 to-slate-800')">
+              <span x-text="lastResult === 1 ? '✓' : (lastResult === 0 ? '✗' : '?')" class="text-white text-5xl"></span>
+            </div>
+            <div class="mt-3 text-sm text-slate-400">← tap to run trial →</div>
+          </div>
+          
+          <div class="grid grid-cols-2 gap-2 mb-4">
+            <button @click="runBatch(10)" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium">10x</button>
+            <button @click="runBatch(50)" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium">50x</button>
+            <button @click="runBatch(100)" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium">100x</button>
+            <button @click="runBatch(500)" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium">500x</button>
+            <button @click="runBatch(1000)" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium">1K</button>
+            <button @click="runBatch(5000)" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium">5K</button>
+            <button @click="runBatch(10000)" class="py-2.5 rounded-xl bg-amber-600/20 hover:bg-amber-600/30 text-amber-400 text-sm font-medium border border-amber-500/30">10K</button>
+            <button @click="runBatch(50000)" class="py-2.5 rounded-xl bg-amber-600/20 hover:bg-amber-600/30 text-amber-400 text-sm font-medium border border-amber-500/30">50K</button>
+            <button @click="runBatch(100000)" class="py-2.5 rounded-xl bg-amber-600/20 hover:bg-amber-600/30 text-amber-400 text-sm font-medium border border-amber-500/30 col-span-2">100K</button>
+          </div>
+          
+          <div class="flex gap-2">
+            <input type="number" x-model="customAmount" placeholder="Custom" class="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-slate-200 text-sm font-mono">
+            <button @click="runBatch(parseInt(customAmount))" class="px-4 py-2 rounded-xl bg-amber-600/80 hover:bg-amber-600 text-white text-sm font-medium">Run</button>
+            <button @click="resetExperiment()" class="px-4 py-2 rounded-xl bg-rose-600/40 hover:bg-rose-600/60 text-rose-300 text-sm font-medium">Reset</button>
+          </div>
+        </div>
+        
+        <!-- MIDDLE: Stats Dashboard -->
+        <div class="lg:col-span-2 glass-panel rounded-2xl p-6">
+          <div class="text-xs text-slate-500 mb-2 font-mono">📊 YOUR RESULTS</div>
+          
+          <div class="grid grid-cols-2 gap-3 mb-4">
+            <div class="bg-slate-900/40 rounded-xl p-3 text-center">
+              <div class="text-2xl font-black text-amber-400" x-text="totalTrials.toLocaleString()"></div>
+              <div class="text-xs text-slate-400 uppercase mt-1">Total Trials</div>
+            </div>
+            <div class="bg-slate-900/40 rounded-xl p-3 text-center">
+              <div class="text-2xl font-black" :class="actualWinRate &gt; probability ? 'text-emerald-400' : (actualWinRate &lt; probability ? 'text-rose-400' : 'text-amber-400')" x-text="actualWinRate.toFixed(2) + '%'"></div>
+              <div class="text-xs text-slate-400 uppercase mt-1">Actual Win Rate</div>
+            </div>
+            <div class="bg-slate-900/40 rounded-xl p-3 text-center">
+              <div class="text-2xl font-black text-emerald-400" x-text="wins.toLocaleString()"></div>
+              <div class="text-xs text-slate-400 uppercase mt-1">Wins (✓)</div>
+            </div>
+            <div class="bg-slate-900/40 rounded-xl p-3 text-center">
+              <div class="text-2xl font-black text-rose-400" x-text="losses.toLocaleString()"></div>
+              <div class="text-xs text-slate-400 uppercase mt-1">Losses (✗)</div>
+            </div>
+          </div>
+          
+          <div class="grid grid-cols-2 gap-3 mb-4">
+            <div class="bg-slate-900/30 rounded-xl p-3">
+              <div class="text-xs text-slate-400 mb-1">📐 Expected Wins</div>
+              <div class="text-xl font-bold text-amber-400" x-text="expectedWins.toLocaleString()"></div>
+              <div class="text-xs text-slate-500 mt-1">at <span x-text="probability"></span>%</div>
+            </div>
+            <div class="bg-slate-900/30 rounded-xl p-3">
+              <div class="text-xs text-slate-400 mb-1">📊 Deviation</div>
+              <div class="text-xl font-bold" :class="Math.abs(deviationFromExpected) &lt; 10 ? 'text-emerald-400' : 'text-amber-400'" x-text="deviationFromExpected.toLocaleString()"></div>
+              <div class="text-xs text-slate-500 mt-1"><span x-text="Math.abs(deviationFromExpectedPct).toFixed(2)"></span>% of total</div>
+            </div>
+          </div>
+          
+          <div class="grid grid-cols-2 gap-3 mb-4">
+            <div class="bg-slate-900/30 rounded-xl p-3 text-center">
+              <div class="text-xs text-slate-400 mb-1">🔥 Longest Win Streak</div>
+              <div class="text-2xl font-bold text-orange-400" x-text="longestWinStreak"></div>
+            </div>
+            <div class="bg-slate-900/30 rounded-xl p-3 text-center">
+              <div class="text-xs text-slate-400 mb-1">💧 Longest Loss Streak</div>
+              <div class="text-2xl font-bold text-rose-400" x-text="longestLossStreak"></div>
+            </div>
+          </div>
+          
+          <div class="bg-slate-900/30 rounded-xl p-3">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs text-slate-400">📈 Variance Score</span>
+              <span class="text-xs font-mono" :class="varianceScore &lt; 1.5 ? 'text-emerald-400' : (varianceScore &lt; 3 ? 'text-amber-400' : 'text-rose-400')" x-text="varianceScore.toFixed(2)"></span>
+            </div>
+            <div class="w-full bg-slate-700 rounded-full h-1.5">
+              <div class="h-1.5 rounded-full transition-all duration-500" :class="varianceScore &lt; 1.5 ? 'bg-emerald-400' : (varianceScore &lt; 3 ? 'bg-amber-400' : 'bg-rose-400')" :style="{ width: Math.min(100, (varianceScore / 5) * 100) + '%' }"></div>
+            </div>
+            <div class="text-xs text-slate-500 mt-2">
+              <span x-show="varianceScore &lt; 1.5">✅ Low variance — results close to expected</span>
+              <span x-show="varianceScore &gt;= 1.5 &amp;&amp; varianceScore &lt; 3">🌊 Moderate variance — normal range</span>
+              <span x-show="varianceScore &gt;= 3">🎢 High variance — significant streaks</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONVERGENCE CHART -->
+      <div class="glass-panel rounded-2xl p-5 mb-6">
+        <div class="text-xs text-slate-500 font-mono mb-3 text-center md:text-left">📈 CONVERGENCE CHART</div>
+        
+        <!-- Mobile-friendly legend - dynamically shows only what's needed -->
+        <div class="chart-legend mb-4">
+          <div class="legend-item">
+            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+            <span class="text-slate-300">Your Actual Results</span>
+          </div>
+          <div class="legend-item" x-show="probability !== 50">
+            <span class="w-3 h-3 border-2 border-amber-400 bg-transparent rounded-full"></span>
+            <span class="text-slate-300" x-text="probability + '%' + ' (Your Target)'"></span>
+          </div>
+          <div class="legend-item" x-show="probability !== 50">
+            <span class="w-3 h-3 border-2 border-emerald-400 bg-transparent rounded-full" style="border-color: #34d399;"></span>
+            <span class="text-slate-300">50% (True Random)</span>
+          </div>
+          <div class="legend-item" x-show="probability === 50">
+            <span class="w-3 h-3 border-2 border-amber-400 bg-transparent rounded-full"></span>
+            <span class="text-slate-300">50% Target (True Random)</span>
+          </div>
+        </div>
+        
+        <div class="bg-slate-900/40 rounded-xl p-2">
+          <canvas id="convergenceChart" width="900" height="220" class="w-full h-auto max-h-48 rounded-lg"></canvas>
+        </div>
+        
+        <!-- Clear description based on mode -->
+        <div class="mt-3 text-center text-xs text-slate-400">
+          <div x-show="probability === 50" class="inline-block px-2 py-1 bg-slate-800/50 rounded-lg">
+            🟢 Green line = your results &nbsp;|&nbsp; 🟡 Dashed line = 50% target (should converge here)
+          </div>
+          <div x-show="probability !== 50" class="inline-block px-2 py-1 bg-slate-800/50 rounded-lg">
+            🟢 Green line = your results &nbsp;|&nbsp; 🟡 Dashed = <span x-text="probability + '%'"></span> target &nbsp;|&nbsp; 🟢 Dashed = 50% baseline
+          </div>
+        </div>
+        <div class="mt-2 text-center text-xs text-slate-500">
+          Watch the green line approach your target. More trials = closer convergence.
+        </div>
+      </div>
+
+      <!-- History Visualization -->
+      <div class="glass-panel rounded-2xl p-5 mb-6">
+        <div class="flex justify-between items-center mb-3">
+          <div class="text-xs text-slate-500 font-mono">📋 RECENT TRIALS (last 60)</div>
+          <div class="text-[10px] text-slate-600">← older → newer</div>
+        </div>
+        <div class="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto custom-scroll p-2 bg-slate-900/30 rounded-xl">
+          <template x-for="(result, idx) in recentResults" :key="idx">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold transition-all" :class="result === 1 ? 'bg-emerald-600/80 text-white border border-emerald-400' : 'bg-rose-600/80 text-white border border-rose-400'">
+              <span x-text="result === 1 ? 'W' : 'L'"></span>
+            </div>
+          </template>
+          <div x-show="recentResults.length === 0" class="text-slate-500 text-sm italic p-4 text-center w-full">
+            Run trials to see the sequence
+          </div>
+        </div>
+        <div class="mt-2 text-center text-xs text-slate-500">
+          <span class="inline-block px-2 py-1 bg-slate-800/50 rounded-lg">🟢 W = Win &nbsp;|&nbsp; 🔴 L = Loss</span>
+        </div>
+      </div>
+
+      <!-- Reflection Prompts -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div class="glass-panel rounded-2xl p-4 border-l-2 border-amber-500/50">
+          <div class="text-xl mb-1">🤔</div>
+          <p class="text-xs text-slate-300">Try 50% vs 55%. <span class="text-amber-400">How many trials until you see the difference?</span></p>
+        </div>
+        <div class="glass-panel rounded-2xl p-4 border-l-2 border-emerald-500/50">
+          <div class="text-xl mb-1">🎲</div>
+          <p class="text-xs text-slate-300">Look at your longest streak. <span class="text-amber-400">Does higher probability create longer win streaks?</span></p>
+        </div>
+        <div class="glass-panel rounded-2xl p-4 border-l-2 border-rose-500/50">
+          <div class="text-xl mb-1">📊</div>
+          <p class="text-xs text-slate-300">Watch the green line. <span class="text-amber-400">What happens after 10,000 trials?</span></p>
+        </div>
+      </div>
+
+      <!-- Experiment Log -->
+      <div class="glass-panel rounded-2xl p-5">
+        <div class="flex items-center justify-between gap-2 mb-3 flex-wrap">
+          <div class="text-xs text-slate-500 font-mono">📝 EXPERIMENT LOG</div>
+          <button @click="shareResults()" class="text-xs text-amber-400 hover:text-amber-300 transition px-2 py-1 rounded-lg bg-amber-400/10">📋 Copy results</button>
+        </div>
+        
+        <div class="bg-slate-900/40 rounded-xl p-4">
+          <div class="space-y-2 text-sm">
+            <div class="flex justify-between border-b border-slate-700 pb-1">
+              <span class="text-slate-400">Target probability:</span>
+              <span class="text-amber-400 font-mono font-bold" x-text="probability + '%'"></span>
+            </div>
+            <div class="flex justify-between border-b border-slate-700 pb-1">
+              <span class="text-slate-400">Total trials:</span>
+              <span class="text-amber-400 font-mono" x-text="totalTrials.toLocaleString()"></span>
+            </div>
+            <div class="flex justify-between border-b border-slate-700 pb-1">
+              <span class="text-slate-400">Wins / Losses:</span>
+              <span class="font-mono"><span class="text-emerald-400" x-text="wins.toLocaleString()"></span> / <span class="text-rose-400" x-text="losses.toLocaleString()"></span></span>
+            </div>
+            <div class="flex justify-between border-b border-slate-700 pb-1">
+              <span class="text-slate-400">Actual win rate:</span>
+              <span class="font-mono" :class="actualWinRate &gt; probability ? 'text-emerald-400' : 'text-rose-400'" x-text="actualWinRate.toFixed(2) + '%'"></span>
+            </div>
+            <div class="flex justify-between border-b border-slate-700 pb-1">
+              <span class="text-slate-400">Expected wins:</span>
+              <span class="text-amber-400 font-mono" x-text="expectedWins.toFixed(0)"></span>
+            </div>
+            <div class="flex justify-between border-b border-slate-700 pb-1">
+              <span class="text-slate-400">Deviation:</span>
+              <span class="font-mono" :class="Math.abs(deviationFromExpected) &lt; 10 ? 'text-emerald-400' : 'text-amber-400'" x-text="deviationFromExpected.toLocaleString() + ' (' + Math.abs(deviationFromExpectedPct).toFixed(2) + '%)'"></span>
+            </div>
+            <div class="flex justify-between border-b border-slate-700 pb-1">
+              <span class="text-slate-400">Longest win streak:</span>
+              <span class="text-orange-400 font-mono font-bold" x-text="longestWinStreak"></span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400">Variance score:</span>
+              <span class="font-mono" x-text="varianceScore.toFixed(2)"></span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="mt-3 text-center text-xs text-slate-500">
+          🔬 Adjust the probability slider. Run more trials. Compare results.
+        </div>
+      </div>
+
+      <div class="text-center mt-6 pb-4 text-xs text-slate-600">
+        The 50/50 Experiment — an open experiment in understanding randomness.
+      </div>
+    </div>
+
+    <script src="dist/script.js"></script>
+    <script src="https://storage.googleapis.com/workbox-cdn/releases/6.4.1/workbox-sw.js"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').then(reg => {
+          reg.addEventListener('updatefound', () => {
+            const newSW = reg.installing;
+            newSW.addEventListener('statechange', () => {
+              if (newSW.state === 'installed' && navigator.serviceWorker.controller) {
+                // Notify the user and reload if they confirm
+                if (confirm('A new version is available. Reload now?')) {
+                  window.location.reload();
+                }
+              }
+            });
+          });
+        });
+
+        // Ensure immediate activation of a new service worker
+        navigator.serviceWorker.ready.then(registration => {
+          registration.active.postMessage({ type: 'SKIP_WAITING' });
+        });
+      }
+    </script>
+  </body>
+</html>

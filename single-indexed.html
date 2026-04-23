@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>The 50/50 Experiment | Explore Randomness, Streaks & Edge</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="What does randomness really look like? Set probabilities, run massive simulations, and watch real outcomes converge in real time.">
+    <meta name="author" content="Michael Schwartz">
+    <meta name="theme-color" content="#13171f">
+    <link rel="shortcut icon" type="image/x-icon" href="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhLS0gQ3JlYXRlZCB3aXRoIElua3NjYXBlIChodHRwOi8vd3d3Lmlua3NjYXBlLm9yZy8pIC0tPgoKPHN2ZwogICB3aWR0aD0iMzM5LjAwMjAxIgogICBoZWlnaHQ9IjMzOS4wMDIwMSIKICAgdmlld0JveD0iMCAwIDg5LjY5NDI3OCA4OS42OTQyODUiCiAgIHZlcnNpb249IjEuMSIKICAgaWQ9InN2ZzEiCiAgIHhtbDpzcGFjZT0icHJlc2VydmUiCiAgIGlua3NjYXBlOmV4cG9ydC1maWxlbmFtZT0iNTA1MC1sb2dvLnN2ZyIKICAgaW5rc2NhcGU6ZXhwb3J0LXhkcGk9Ijk2IgogICBpbmtzY2FwZTpleHBvcnQteWRwaT0iOTYiCiAgIHhtbG5zOmlua3NjYXBlPSJodHRwOi8vd3d3Lmlua3NjYXBlLm9yZy9uYW1lc3BhY2VzL2lua3NjYXBlIgogICB4bWxuczpzb2RpcG9kaT0iaHR0cDovL3NvZGlwb2RpLnNvdXJjZWZvcmdlLm5ldC9EVEQvc29kaXBvZGktMC5kdGQiCiAgIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIKICAgeG1sbnM6c3ZnPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHNvZGlwb2RpOm5hbWVkdmlldwogICAgIGlkPSJuYW1lZHZpZXcxIgogICAgIHBhZ2Vjb2xvcj0iIzUwNTA1MCIKICAgICBib3JkZXJjb2xvcj0iI2ZmZmZmZiIKICAgICBib3JkZXJvcGFjaXR5PSIxIgogICAgIGlua3NjYXBlOnNob3dwYWdlc2hhZG93PSIwIgogICAgIGlua3NjYXBlOnBhZ2VvcGFjaXR5PSIwIgogICAgIGlua3NjYXBlOnBhZ2VjaGVja2VyYm9hcmQ9IjEiCiAgICAgaW5rc2NhcGU6ZGVza2NvbG9yPSIjNTA1MDUwIgogICAgIGlua3NjYXBlOmRvY3VtZW50LXVuaXRzPSJweCI+PGlua3NjYXBlOnBhZ2UKICAgICAgIHg9IjAiCiAgICAgICB5PSIwIgogICAgICAgd2lkdGg9Ijg5LjY5NDI3NSIKICAgICAgIGhlaWdodD0iODkuNjk0MjgzIgogICAgICAgaWQ9InBhZ2UyIgogICAgICAgbWFyZ2luPSIwIgogICAgICAgYmxlZWQ9IjAiIC8+PC9zb2RpcG9kaTpuYW1lZHZpZXc+PGRlZnMKICAgICBpZD0iZGVmczEiIC8+PHJlY3QKICAgICBzdHlsZT0iZGlzcGxheTppbmxpbmU7ZmlsbDojMjQyNDI2O2ZpbGwtb3BhY2l0eToxO3N0cm9rZTpub25lO3N0cm9rZS13aWR0aDozLjA4MjQ1O3N0cm9rZS1saW5lY2FwOnNxdWFyZTtzdHJva2UtZGFzaGFycmF5Om5vbmU7c3Ryb2tlLW9wYWNpdHk6MSIKICAgICBpZD0icmVjdDI3IgogICAgIHdpZHRoPSI4OS42OTQyNzUiCiAgICAgaGVpZ2h0PSI4OS42OTQyNzUiCiAgICAgeD0iLTcuNzA4NzQwMWUtMDciCiAgICAgeT0iLTYuNDIwODk4M2UtMDgiCiAgICAgaW5rc2NhcGU6bGFiZWw9ImJnIiAvPjxnCiAgICAgaW5rc2NhcGU6bGFiZWw9ImxvZ28iCiAgICAgaW5rc2NhcGU6Z3JvdXBtb2RlPSJsYXllciIKICAgICBpZD0ibGF5ZXIxIgogICAgIHRyYW5zZm9ybT0ibWF0cml4KDAuNzA2OTU5NjksMCwwLDAuNzA2OTU5NjksLTMuMDM3NTk3MiwtMy4wMzk2NTMyKSIKICAgICBzdHlsZT0iZGlzcGxheTppbmxpbmUiPjxjaXJjbGUKICAgICAgIHN0eWxlPSJkaXNwbGF5Om5vbmU7ZmlsbDojZmRjMTUxO2ZpbGwtb3BhY2l0eToxO3N0cm9rZS13aWR0aDo4Ljk4MTcyO3N0cm9rZS1saW5lY2FwOnNxdWFyZTtzdHJva2Utb3BhY2l0eTowLjQ4MDE0NCIKICAgICAgIGlkPSJwYXRoMiIKICAgICAgIGN4PSI2Ny43MzMzMyIKICAgICAgIGN5PSI2Ny43MzMzMyIKICAgICAgIHI9IjM2LjQ2OTE1MSIKICAgICAgIGlua3NjYXBlOmxhYmVsPSJjb2luLWJnIiAvPjxwYXRoCiAgICAgICBpZD0iY2lyY2xlOCIKICAgICAgIHN0eWxlPSJmaWxsOiNmZGMxNTE7ZmlsbC1vcGFjaXR5OjE7c3Ryb2tlLXdpZHRoOjguOTgxNzI7c3Ryb2tlLWxpbmVjYXA6c3F1YXJlO3N0cm9rZS1vcGFjaXR5OjAuNDgwMTQ0IgogICAgICAgaW5rc2NhcGU6bGFiZWw9ImJnLWN1dCIKICAgICAgIGQ9Ik0gNjcuNzMzMzMzLDMxLjI2NDI0MiBBIDM2LjQ2OTE1MSwzNi40NjkxNTEgMCAwIDAgMzEuMjY0MjQyLDY3LjczMzMzMyAzNi40NjkxNTEsMzYuNDY5MTUxIDAgMCAwIDUwLjU2Nzk3Myw5OS45MTAxODEgTCA2My40NDUyMjMsNzIuMjEyNjQ2IEggNTguODEwMzY0IEEgMS43OTM2MTMyLDEuNzkzNjEzMiAwIDAgMSA1Ny4yOTY3NjEsNjkuNDU3MjU5IEwgODAuMTg5OTM3LDMzLjQ1NzM4OSBBIDM2LjQ2OTE1MSwzNi40NjkxNTEgMCAwIDAgNjcuNzMzMzMzLDMxLjI2NDI0MiBaIG0gMTcuMTg4NjE1LDQuMzA0NjQ2IC0xMi45NjMwMzMsMjYuOTI1NDg5IGggNS40Njg5MTcgYSAxLjc5MzYxMzIsMS43OTM2MTMyIDAgMCAxIDEuNTExNTM2LDIuNzU1Mzg3IEwgNTUuNDcyNTgzLDEwMi4wNzk1NiBhIDM2LjQ2OTE1MSwzNi40NjkxNTEgMCAwIDAgMTIuMjYwNzUsMi4xMjI4NyBBIDM2LjQ2OTE1MSwzNi40NjkxNTEgMCAwIDAgMTA0LjIwMjQzLDY3LjczMzMzMyAzNi40NjkxNTEsMzYuNDY5MTUxIDAgMCAwIDg0LjkyMTk0OCwzNS41Njg4ODggWiBtIC0yNS4yNDI5MDMsOC4xODM0OCBjIDAuNTQ1NDM0LDAuMDA5NyAxLjA4NzUxMSwwLjE3NzEzNyAxLjU0MTUwOCwwLjQ4MDA3NCAxLjI0NjI5NSwwLjgzMDQ4NiAxLjYyMzc1OSwyLjcyMDQxNCAwLjc5MzIzMywzLjk2NjY4MyBMIDUwLjc5MTIxNSw2NS4wMjkxMDYgYyAtMC45MzQzMDIsMS40MDI1NzMgLTMuMjA3ODY4LDEuNjMwMTk4IC00LjQwMDc2NSwwLjQzOTc2NiBhIDEuNDYwMzkxOCwxLjQ2MDM5MTggMCAwIDEgLTAuMDAxNiwwIGwgLTcuNDgyNzQ4LC03LjQ4Mjc0NyBjIC0xLjA1OTY3MSwtMS4wNTkwNjEgLTEuMDU5NjcxLC0yLjk4NzcyMSAwLC00LjA0Njc4MiAxLjA1OTA2MSwtMS4wNTk2NzEgMi45ODc3MjEsLTEuMDU5NjcxIDQuMDQ2NzgyLDAgbCA1LjAxMzY0Nyw1LjAxNTcxNSA5LjI4NzI4OSwtMTMuOTMxNDUgYyAwLjQ4NTI4OSwtMC43MjYyMTYgMS4zMjAwMzcsLTEuMjA4MzA1IDIuMTkxNTk3LC0xLjI2NTU1NSAwLjA3NzgsLTAuMDA1MSAwLjE1NTY1OCwtMC4wMDcxIDAuMjMzNTc4LC0wLjAwNTcgeiBtIDE4Ljk1Mzg4MSwyOC42NDk5MzEgYyAwLjc0OTAyMSwtOC4zZS01IDEuNDkzNTUzLDAuMzA4NDk5IDIuMDIzMTMzLDAuODM4MTkyIGwgMy45MDA1MzcsMy45MDIwODcgMy45MDIwODcsLTMuOTAyMDg3IGEgMS40NjAzOTE4LDEuNDYwMzkxOCAwIDAgMSAwLjAwMjEsMCBjIDEuMDU4Nzc1LC0xLjA1NzI5NiAyLjk4MjMyMiwtMS4wNTcyOTYgNC4wNDEwOTcsMCBhIDEuNDYwMzkxOCwxLjQ2MDM5MTggMCAwIDEgMC4wMDIxLDAgYyAxLjA1OTY3LDEuMDU5MDYxIDEuMDU5NjcsMi45ODc3MiAwLDQuMDQ2NzgxIGwgLTMuOTAyNjA0LDMuOTAwMDIgMy45MDI2MDQsMy45MDI2MDUgYSAxLjQ2MDM5MTgsMS40NjAzOTE4IDAgMCAxIDAsMC4wMDIxIGMgMS4wNTcyOTcsMS4wNTg3NzUgMS4wNTcyOTcsMi45ODIzMjMgMCw0LjA0MTA5NyBhIDEuNDYwMzkxOCwxLjQ2MDM5MTggMCAwIDEgLTAuMDAyMSwwLjAwMTYgYyAtMS4wNTg3NzUsMS4wNTcyOTYgLTIuOTgyMzIyLDEuMDU3Mjk2IC00LjA0MTA5NywwIGEgMS40NjAzOTE4LDEuNDYwMzkxOCAwIDAgMSAtMC4wMDE2LDAgbCAtMy45MDI2MDQsLTMuOTAyMDg3IC0zLjkwMDUzNywzLjkwMjA4NyBjIC0xLjA1OTA2MSwxLjA1OTY3MSAtMi45ODc3MjEsMS4wNTk2NzEgLTQuMDQ2NzgyLDAgYSAxLjQ2MDM5MTgsMS40NjAzOTE4IDAgMCAxIDAsLTAuMDAxNiBjIC0xLjA1NzI5NiwtMS4wNTg3NzQgLTEuMDU3Mjk2LC0yLjk4MjMyMiAwLC00LjA0MTA5NyBhIDEuNDYwMzkxOCwxLjQ2MDM5MTggMCAwIDEgMCwtMC4wMDIxIGwgMy45MDI2MDUsLTMuOTAyNjA1IC0zLjkwMjYwNSwtMy45MDAwMiBjIC0xLjA1OTY3LC0xLjA1OTA2MSAtMS4wNTk2NywtMi45ODc3MiAwLC00LjA0Njc4MSAwLjUyOTU3OSwtMC41Mjk2OTMgMS4yNzQ2MzEsLTAuODM4Mjc0IDIuMDIzNjQ5LC0wLjgzODE5MiB6IiAvPjxjaXJjbGUKICAgICAgIHN0eWxlPSJkaXNwbGF5Om5vbmU7ZmlsbDojMmY5MTYyO2ZpbGwtb3BhY2l0eToxO3N0cm9rZS13aWR0aDo4LjY4NTAyO3N0cm9rZS1saW5lY2FwOnNxdWFyZTtzdHJva2Utb3BhY2l0eTowLjQ4MDE0NCIKICAgICAgIGlkPSJjaXJjbGUyIgogICAgICAgY3g9IjY3LjczMzMzIgogICAgICAgY3k9IjY3LjczMzMzIgogICAgICAgcj0iMzUuMjY0NDY1IiAvPjxwYXRoCiAgICAgICBzdHlsZT0iZGlzcGxheTppbmxpbmU7ZmlsbDojZjdkZjNkO2ZpbGwtb3BhY2l0eToxO3N0cm9rZS13aWR0aDoyLjc3ODEzO3N0cm9rZS1saW5lY2FwOnNxdWFyZTtzdHJva2Utb3BhY2l0eTowLjQ4MDE0NCIKICAgICAgIGQ9Ik0gODkuMDM3Mjk3LDIyLjg4OTA0NyA1OC44MTA2MTIsNzAuNDE5NDEzIGggNy40NDcxNTYgTCA0Ni42NTQyMzEsMTEyLjU4MzQ0IDc3LjQyODQ5Nyw2NC4yODY0NjEgaCAtOC4zMjMyODkgeiIKICAgICAgIGlkPSJwYXRoMSIKICAgICAgIGlua3NjYXBlOmxhYmVsPSJsaWdodG5pbmciIC8+PHBhdGgKICAgICAgIHN0eWxlPSJkaXNwbGF5Om5vbmU7ZmlsbDojZWQyMDRlO2ZpbGwtb3BhY2l0eToxO3N0cm9rZS13aWR0aDo4LjY4NTAyO3N0cm9rZS1saW5lY2FwOnNxdWFyZTtzdHJva2Utb3BhY2l0eTowLjQ4MDE0NCIKICAgICAgIGQ9Ik0gODIuNzk3NTMsMzUuODQ4NDU4IDY5LjEwNTM0Myw2NC4yODY1MTUgaCA4LjMyMzAwNiBMIDU0LjQyNDA2OCwxMDAuMzg5NzQgQSAzNS4yNjQ0NjUsMzUuMjY0NDY1IDAgMCAwIDY3LjczMzMzMywxMDIuOTk3ODUgMzUuMjY0NDY1LDM1LjI2NDQ2NSAwIDAgMCAxMDIuOTk3ODUsNjcuNzMzMzMzIDM1LjI2NDQ2NSwzNS4yNjQ0NjUgMCAwIDAgODIuNzk3NTMsMzUuODQ4NDU4IFoiCiAgICAgICBpZD0icGF0aDMiCiAgICAgICBpbmtzY2FwZTpsYWJlbD0idGltZXNiZy1ub2N1dCIgLz48cGF0aAogICAgICAgc3R5bGU9ImRpc3BsYXk6bm9uZTtmaWxsOiM1MGE0NGY7ZmlsbC1vcGFjaXR5OjE7c3Ryb2tlLXdpZHRoOjguNjg1MDI7c3Ryb2tlLWxpbmVjYXA6c3F1YXJlO3N0cm9rZS1vcGFjaXR5OjAuNDgwMTQ0IgogICAgICAgZD0iTSA2Ny43MzMzMzMsMzIuNDY4ODE5IEEgMzUuMjY0NDY1LDM1LjI2NDQ2NSAwIDAgMCAzMi40Njg4MTksNjcuNzMzMzMzIDM1LjI2NDQ2NSwzNS4yNjQ0NjUgMCAwIDAgNTIuNjc5OTg5LDk5LjYyMzM3NiBMIDY2LjI1Nzk3MSw3MC40MTk0NzQgSCA1OC44MTAzNjQgTCA4MS4yMzU4NjgsMzUuMTU2NTEgQSAzNS4yNjQ0NjUsMzUuMjY0NDY1IDAgMCAwIDY3LjczMzMzMywzMi40Njg4MTkgWiIKICAgICAgIGlkPSJjaXJjbGUzIgogICAgICAgaW5rc2NhcGU6bGFiZWw9ImNoZWNrYmctbm9jdXQiIC8+PHBhdGgKICAgICAgIGlkPSJwYXRoNiIKICAgICAgIHN0eWxlPSJkaXNwbGF5Om5vbmU7ZmlsbDojZWQyMDRlO2ZpbGwtb3BhY2l0eToxO3N0cm9rZS13aWR0aDo4LjY4NTAyO3N0cm9rZS1saW5lY2FwOnNxdWFyZTtzdHJva2Utb3BhY2l0eTowLjQ4MDE0NCIKICAgICAgIGlua3NjYXBlOmxhYmVsPSJ0aW1lc2JnLWJhc2UiCiAgICAgICBkPSJtIDg0LjM5ODk4MywzNi42NTUxMjcgLTEyLjQ0MDA2OCwyNS44MzkyNSBoIDUuNDY4OTE3IGEgMS43OTM2MTMyLDEuNzkzNjEzMiAwIDAgMSAxLjUxMTUzNiwyLjc1NTM4NyBMIDU2LjEzNzE0MiwxMDEuMDM2NzMgQSAzNS4yNjQ0NjUsMzUuMjY0NDY1IDAgMCAwIDY3LjczMzMzMywxMDIuOTk3ODUgMzUuMjY0NDY1LDM1LjI2NDQ2NSAwIDAgMCAxMDIuOTk3ODUsNjcuNzMzMzMzIDM1LjI2NDQ2NSwzNS4yNjQ0NjUgMCAwIDAgODQuMzk4OTgzLDM2LjY1NTEyNyBaIiAvPjxwYXRoCiAgICAgICBpZD0icGF0aDUiCiAgICAgICBzdHlsZT0iZGlzcGxheTpub25lO2ZpbGw6IzUwYTQ0ZjtmaWxsLW9wYWNpdHk6MTtzdHJva2Utd2lkdGg6OC42ODUwMjtzdHJva2UtbGluZWNhcDpzcXVhcmU7c3Ryb2tlLW9wYWNpdHk6MC40ODAxNDQiCiAgICAgICBpbmtzY2FwZTpsYWJlbD0iY2hlY2tiZy1iYXNlIgogICAgICAgZD0iTSA2Ny43MzMzMzMsMzIuNDY4ODE5IEEgMzUuMjY0NDY1LDM1LjI2NDQ2NSAwIDAgMCAzMi40Njg4MTksNjcuNzMzMzMzIDM1LjI2NDQ2NSwzNS4yNjQ0NjUgMCAwIDAgNTEuMDc2OTg2LDk4LjgxNjE5MSBMIDYzLjQ0NTIyMyw3Mi4yMTI2NDYgSCA1OC44MTAzNjQgQSAxLjc5MzYxMzIsMS43OTM2MTMyIDAgMCAxIDU3LjI5Njc2MSw2OS40NTcyNTkgTCA3OS41Mjc0NDUsMzQuNDk5NzAzIEEgMzUuMjY0NDY1LDM1LjI2NDQ2NSAwIDAgMCA2Ny43MzMzMzMsMzIuNDY4ODE5IFoiIC8+PHBhdGgKICAgICAgIGlkPSJwYXRoOCIKICAgICAgIHN0eWxlPSJmaWxsOiM1MGE0NGY7ZmlsbC1vcGFjaXR5OjE7c3Ryb2tlLXdpZHRoOjguNjg1MDI7c3Ryb2tlLWxpbmVjYXA6c3F1YXJlO3N0cm9rZS1vcGFjaXR5OjAuNDgwMTQ0IgogICAgICAgaW5rc2NhcGU6bGFiZWw9ImNoZWNrYmctYmFzZSIKICAgICAgIGQ9Ik0gNjcuNzMzMzMzLDMyLjQ2ODgxOSBBIDM1LjI2NDQ2NSwzNS4yNjQ0NjUgMCAwIDAgMzIuNDY4ODE5LDY3LjczMzMzMyAzNS4yNjQ0NjUsMzUuMjY0NDY1IDAgMCAwIDUxLjA3Njk4Niw5OC44MTYxOTEgTCA2My40NDUyMjMsNzIuMjEyNjQ2IEggNTguODEwMzY0IEEgMS43OTM2MTMyLDEuNzkzNjEzMiAwIDAgMSA1Ny4yOTY3NjEsNjkuNDU3MjU5IEwgNzkuNTI3NDQ1LDM0LjQ5OTcwMyBBIDM1LjI2NDQ2NSwzNS4yNjQ0NjUgMCAwIDAgNjcuNzMzMzMzLDMyLjQ2ODgxOSBaIG0gLTguMDU0Mjg4LDExLjI4MzU0OSBjIDAuNTQ1NDM0LDAuMDA5NyAxLjA4NzUxMSwwLjE3NzEzNyAxLjU0MTUwOCwwLjQ4MDA3NCAxLjI0NjI5NSwwLjgzMDQ4NiAxLjYyMzc1OSwyLjcyMDQxNCAwLjc5MzIzMywzLjk2NjY4MyBMIDUwLjc5MTIxNSw2NS4wMjkxMDYgYyAtMC45MzQzMDIsMS40MDI1NzMgLTMuMjA3ODY4LDEuNjMwMTk4IC00LjQwMDc2NSwwLjQzOTc2NiBhIDEuNDYwMzkxOCwxLjQ2MDM5MTggMCAwIDEgLTAuMDAxNiwwIGwgLTcuNDgyNzQ4LC03LjQ4Mjc0NyBjIC0xLjA1OTY3MSwtMS4wNTkwNjEgLTEuMDU5NjcxLC0yLjk4NzcyMSAwLC00LjA0Njc4MiAxLjA1OTA2MSwtMS4wNTk2NzEgMi45ODc3MjEsLTEuMDU5NjcxIDQuMDQ2NzgyLDAgbCA1LjAxMzY0Nyw1LjAxNTcxNSA5LjI4NzI4OSwtMTMuOTMxNDUgYyAwLjQ4NTI4OSwtMC43MjYyMTYgMS4zMjAwMzcsLTEuMjA4MzA1IDIuMTkxNTk3LC0xLjI2NTU1NSAwLjA3NzgsLTAuMDA1MSAwLjE1NTY1OCwtMC4wMDcxIDAuMjMzNTc4LC0wLjAwNTcgeiIgLz48cGF0aAogICAgICAgaWQ9InBhdGg5IgogICAgICAgc3R5bGU9ImZpbGw6I2VkMjA0ZTtmaWxsLW9wYWNpdHk6MTtzdHJva2Utd2lkdGg6OC42ODUwMjtzdHJva2UtbGluZWNhcDpzcXVhcmU7c3Ryb2tlLW9wYWNpdHk6MC40ODAxNDQiCiAgICAgICBpbmtzY2FwZTpsYWJlbD0idGltZXNiZy1iYXNlIgogICAgICAgZD0ibSA4NC4zOTg5ODMsMzYuNjU1MTI3IC0xMi40NDAwNjgsMjUuODM5MjUgaCA1LjQ2ODkxNyBhIDEuNzkzNjEzMiwxLjc5MzYxMzIgMCAwIDEgMS41MTE1MzYsMi43NTUzODcgTCA1Ni4xMzcxNDIsMTAxLjAzNjczIEEgMzUuMjY0NDY1LDM1LjI2NDQ2NSAwIDAgMCA2Ny43MzMzMzMsMTAyLjk5Nzg1IDM1LjI2NDQ2NSwzNS4yNjQ0NjUgMCAwIDAgMTAyLjk5Nzg1LDY3LjczMzMzMyAzNS4yNjQ0NjUsMzUuMjY0NDY1IDAgMCAwIDg0LjM5ODk4MywzNi42NTUxMjcgWiBtIC01Ljc2NjA1NywzNS43NDcxNzIgYyAwLjc0OTAyMSwtOC4zZS01IDEuNDkzNTUzLDAuMzA4NDk5IDIuMDIzMTMzLDAuODM4MTkyIGwgMy45MDA1MzcsMy45MDIwODcgMy45MDIwODcsLTMuOTAyMDg3IGEgMS40NjAzOTE4LDEuNDYwMzkxOCAwIDAgMSAwLjAwMjEsMCBjIDEuMDU4Nzc1LC0xLjA1NzI5NiAyLjk4MjMyMiwtMS4wNTcyOTYgNC4wNDEwOTcsMCBhIDEuNDYwMzkxOCwxLjQ2MDM5MTggMCAwIDEgMC4wMDIxLDAgYyAxLjA1OTY3LDEuMDU5MDYxIDEuMDU5NjcsMi45ODc3MiAwLDQuMDQ2NzgxIGwgLTMuOTAyNjA0LDMuOTAwMDIgMy45MDI2MDQsMy45MDI2MDUgYSAxLjQ2MDM5MTgsMS40NjAzOTE4IDAgMCAxIDAsMC4wMDIxIGMgMS4wNTcyOTcsMS4wNTg3NzUgMS4wNTcyOTcsMi45ODIzMjMgMCw0LjA0MTA5NyBhIDEuNDYwMzkxOCwxLjQ2MDM5MTggMCAwIDEgLTAuMDAyMSwwLjAwMTYgYyAtMS4wNTg3NzUsMS4wNTcyOTYgLTIuOTgyMzIyLDEuMDU3Mjk2IC00LjA0MTA5NywwIGEgMS40NjAzOTE4LDEuNDYwMzkxOCAwIDAgMSAtMC4wMDE2LDAgbCAtMy45MDI2MDQsLTMuOTAyMDg3IC0zLjkwMDUzNywzLjkwMjA4NyBjIC0xLjA1OTA2MSwxLjA1OTY3MSAtMi45ODc3MjEsMS4wNTk2NzEgLTQuMDQ2NzgyLDAgYSAxLjQ2MDM5MTgsMS40NjAzOTE4IDAgMCAxIDAsLTAuMDAxNiBjIC0xLjA1NzI5NiwtMS4wNTg3NzQgLTEuMDU3Mjk2LC0yLjk4MjMyMiAwLC00LjA0MTA5NyBhIDEuNDYwMzkxOCwxLjQ2MDM5MTggMCAwIDEgMCwtMC4wMDIxIGwgMy45MDI2MDUsLTMuOTAyNjA1IC0zLjkwMjYwNSwtMy45MDAwMiBjIC0xLjA1OTY3LC0xLjA1OTA2MSAtMS4wNTk2NywtMi45ODc3MiAwLC00LjA0Njc4MSAwLjUyOTU3OSwtMC41Mjk2OTMgMS4yNzQ2MzEsLTAuODM4Mjc0IDIuMDIzNjQ5LC0wLjgzODE5MiB6IiAvPjxwYXRoCiAgICAgICBzdHJva2UtbGluZWNhcD0icm91bmQiCiAgICAgICBzdHJva2UtbGluZWpvaW49InJvdW5kIgogICAgICAgZD0iTSA0MC45Mjk3MTIsNTUuOTYzNDAxIDQ4LjQxMTIxNyw2My40NDQ5MDUgNTkuNjMzNDczLDQ2LjYxMTUyIgogICAgICAgaWQ9InBhdGgxLTIiCiAgICAgICBzdHlsZT0iZGlzcGxheTppbmxpbmU7ZmlsbDpub25lO3N0cm9rZTojZmFmMWE5O3N0cm9rZS13aWR0aDoyLjg7c3Ryb2tlLWRhc2hhcnJheTpub25lO3N0cm9rZS1vcGFjaXR5OjEiCiAgICAgICBpbmtzY2FwZTpsYWJlbD0iY2hlY2siIC8+PHBhdGgKICAgICAgIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIKICAgICAgIHN0cm9rZS1saW5lam9pbj0icm91bmQiCiAgICAgICBkPSJNIDc4LjYzMzI0LDg3LjExMjU4NyA5MC40ODE1NDIsNzUuMjY0Mjg1IG0gLTExLjg0ODMwMiwwIDExLjg0ODMwMiwxMS44NDgzMDIiCiAgICAgICBpZD0icGF0aDEtOCIKICAgICAgIHN0eWxlPSJkaXNwbGF5OmlubGluZTtmaWxsOm5vbmU7c3Ryb2tlOiNmYWYxYTk7c3Ryb2tlLXdpZHRoOjIuODtzdHJva2UtZGFzaGFycmF5Om5vbmU7c3Ryb2tlLW9wYWNpdHk6MSIKICAgICAgIGlua3NjYXBlOmxhYmVsPSJ0aW1lcyIgLz48L2c+PC9zdmc+Cg==">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    
+    <style>* {
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  background: radial-gradient(ellipse at 20% 30%, #0a0c15 0%, #05080f 100%);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+}
+.glass-panel {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.3s ease;
+}
+.glass-panel:hover {
+  border-color: rgba(245, 158, 11, 0.3);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+}
+@keyframes flipOutcome {
+  0% { transform: rotateY(0deg) scale(1); }
+  50% { transform: rotateY(540deg) scale(1.1); }
+  100% { transform: rotateY(720deg) scale(1); }
+}
+.outcome-flip {
+  animation: flipOutcome 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes resultGlow {
+  0% { box-shadow: 0 0 0 0 rgba(245,158,11,0.6); }
+  100% { box-shadow: 0 0 0 20px rgba(245,158,11,0); }
+}
+.result-pulse {
+  animation: resultGlow 0.5s ease-out;
+}
+.custom-scroll::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: #1e293b;
+  border-radius: 10px;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: #f59e0b;
+  border-radius: 10px;
+}
+button, [role="button"] {
+  transition: all 0.15s ease;
+}
+button:active {
+  transform: scale(0.96);
+}
+input[type="range"] {
+  -webkit-appearance: none;
+  background: transparent;
+}
+input[type="range"]:focus {
+  outline: none;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 4px;
+  background: #1e293b;
+  border-radius: 10px;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #f59e0b;
+  margin-top: -7px;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(245,158,11,0.5);
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.7rem;
+  padding: 0.25rem 0.5rem;
+  background: rgba(15, 23, 42, 0.6);
+  border-radius: 9999px;
+  backdrop-filter: blur(4px);
+}
+@media (max-width: 640px) {
+  .legend-item span:first-child {
+    width: 12px;
+    height: 12px;
+  }
+  .legend-item {
+    font-size: 0.65rem;
+    padding: 0.2rem 0.4rem;
+  }
+}
+</style>
+  </head>
+  <body>
+<div x-data="fiftyFiftyExperiment()" x-init="initExperiment()" class="absolute inset-0 p-4 md:p-6 mx-auto overflow-x-hidden">
+    
+    <!-- Header -->
+    <div class="text-center mb-8">
+      <div class="inline-block px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-mono mb-4">
+        🧪 INTERACTIVE EXPERIMENT
+      </div>
+      <h1 class="text-4xl md:text-5xl font-black text-white mb-3 tracking-tight">
+        <span class="bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-400 bg-clip-text text-transparent">
+          The 50/50 Experiment
+        </span>
+      </h1>
+      <p class="text-slate-400 max-w-xl mx-auto text-sm">
+        Set any probability. Run trials. Watch randomness behave.
+      </p>
+    </div>
+
+    <!-- Probability Selector -->
+    <div class="glass-panel rounded-2xl p-5 mb-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+        <div class="text-xs text-slate-500 font-mono">🎯 TARGET PROBABILITY</div>
+        <div class="flex items-center gap-3">
+          <span class="text-sm text-slate-400">Win chance:</span>
+          <div class="relative">
+            <input type="number" x-model.number="probability" @input="updateProbabilityFromInput" min="1" max="99" class="w-24 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-slate-200 font-mono text-center focus:outline-none focus:border-amber-500">
+            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 text-sm">%</span>
+          </div>
+        </div>
+      </div>
+      
+      <input type="range" x-model="probability" min="1" max="99" step="1" class="w-full mb-3">
+      
+      <div class="flex justify-between text-[10px] text-slate-500 px-1">
+        <span>1%</span>
+        <span>25%</span>
+        <span class="text-emerald-400">50%</span>
+        <span class="text-amber-400">55%</span>
+        <span class="text-rose-400">60%</span>
+        <span>75%</span>
+        <span>99%</span>
+      </div>
+      
+      <div class="mt-3 text-xs text-slate-400 text-center">
+        Current: <span class="text-amber-400 font-bold" x-text="probability + '%'"></span>
+        <span x-show="probability === 50"> — True randomness</span>
+        <span x-show="probability !== 50"> — Comparing bias vs. true 50/50</span>
+      </div>
+    </div>
+
+    <!-- Main Experiment Area -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-8">
+      
+      <!-- LEFT: Trial Zone -->
+      <div class="lg:col-span-1 glass-panel rounded-2xl p-6 text-center">
+        <div class="text-xs text-slate-500 mb-2 font-mono">🔬 RUN TRIALS</div>
+        
+        <div x-ref="outcomeBox" class="cursor-pointer mb-6 inline-block" @click="runBatch(1)">
+          <div class="w-32 h-32 rounded-full flex items-center justify-center text-6xl font-black shadow-2xl transition-all"
+               :class="lastResult === 1 ? 'bg-gradient-to-br from-emerald-500 to-emerald-700' : (lastResult === 0 ? 'bg-gradient-to-br from-rose-500 to-rose-700' : 'bg-gradient-to-br from-slate-700 to-slate-800')">
+            <span x-text="lastResult === 1 ? '✓' : (lastResult === 0 ? '✗' : '?')" class="text-white text-5xl"></span>
+          </div>
+          <div class="mt-3 text-sm text-slate-400">← tap to run trial →</div>
+        </div>
+        
+        <div class="grid grid-cols-2 gap-2 mb-4">
+          <button @click="runBatch(10)" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium">10x</button>
+          <button @click="runBatch(50)" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium">50x</button>
+          <button @click="runBatch(100)" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium">100x</button>
+          <button @click="runBatch(500)" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium">500x</button>
+          <button @click="runBatch(1000)" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium">1K</button>
+          <button @click="runBatch(5000)" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium">5K</button>
+          <button @click="runBatch(10000)" class="py-2.5 rounded-xl bg-amber-600/20 hover:bg-amber-600/30 text-amber-400 text-sm font-medium border border-amber-500/30">10K</button>
+          <button @click="runBatch(50000)" class="py-2.5 rounded-xl bg-amber-600/20 hover:bg-amber-600/30 text-amber-400 text-sm font-medium border border-amber-500/30">50K</button>
+          <button @click="runBatch(100000)" class="py-2.5 rounded-xl bg-amber-600/20 hover:bg-amber-600/30 text-amber-400 text-sm font-medium border border-amber-500/30 col-span-2">100K</button>
+        </div>
+        
+        <div class="flex gap-2">
+          <input type="number" x-model="customAmount" placeholder="Custom" class="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-slate-200 text-sm font-mono">
+          <button @click="runBatch(parseInt(customAmount))" class="px-4 py-2 rounded-xl bg-amber-600/80 hover:bg-amber-600 text-white text-sm font-medium">Run</button>
+          <button @click="resetExperiment()" class="px-4 py-2 rounded-xl bg-rose-600/40 hover:bg-rose-600/60 text-rose-300 text-sm font-medium">Reset</button>
+        </div>
+      </div>
+      
+      <!-- MIDDLE: Stats Dashboard -->
+      <div class="lg:col-span-2 glass-panel rounded-2xl p-6">
+        <div class="text-xs text-slate-500 mb-2 font-mono">📊 YOUR RESULTS</div>
+        
+        <div class="grid grid-cols-2 gap-3 mb-4">
+          <div class="bg-slate-900/40 rounded-xl p-3 text-center">
+            <div class="text-2xl font-black text-amber-400" x-text="totalTrials.toLocaleString()"></div>
+            <div class="text-xs text-slate-400 uppercase mt-1">Total Trials</div>
+          </div>
+          <div class="bg-slate-900/40 rounded-xl p-3 text-center">
+            <div class="text-2xl font-black" :class="actualWinRate > probability ? 'text-emerald-400' : (actualWinRate < probability ? 'text-rose-400' : 'text-amber-400')" x-text="actualWinRate.toFixed(2) + '%'"></div>
+            <div class="text-xs text-slate-400 uppercase mt-1">Actual Win Rate</div>
+          </div>
+          <div class="bg-slate-900/40 rounded-xl p-3 text-center">
+            <div class="text-2xl font-black text-emerald-400" x-text="wins.toLocaleString()"></div>
+            <div class="text-xs text-slate-400 uppercase mt-1">Wins (✓)</div>
+          </div>
+          <div class="bg-slate-900/40 rounded-xl p-3 text-center">
+            <div class="text-2xl font-black text-rose-400" x-text="losses.toLocaleString()"></div>
+            <div class="text-xs text-slate-400 uppercase mt-1">Losses (✗)</div>
+          </div>
+        </div>
+        
+        <div class="grid grid-cols-2 gap-3 mb-4">
+          <div class="bg-slate-900/30 rounded-xl p-3">
+            <div class="text-xs text-slate-400 mb-1">📐 Expected Wins</div>
+            <div class="text-xl font-bold text-amber-400" x-text="expectedWins.toLocaleString()"></div>
+            <div class="text-xs text-slate-500 mt-1">at <span x-text="probability"></span>%</div>
+          </div>
+          <div class="bg-slate-900/30 rounded-xl p-3">
+            <div class="text-xs text-slate-400 mb-1">📊 Deviation</div>
+            <div class="text-xl font-bold" :class="Math.abs(deviationFromExpected) < 10 ? 'text-emerald-400' : 'text-amber-400'" x-text="deviationFromExpected.toLocaleString()"></div>
+            <div class="text-xs text-slate-500 mt-1"><span x-text="Math.abs(deviationFromExpectedPct).toFixed(2)"></span>% of total</div>
+          </div>
+        </div>
+        
+        <div class="grid grid-cols-2 gap-3 mb-4">
+          <div class="bg-slate-900/30 rounded-xl p-3 text-center">
+            <div class="text-xs text-slate-400 mb-1">🔥 Longest Win Streak</div>
+            <div class="text-2xl font-bold text-orange-400" x-text="longestWinStreak"></div>
+          </div>
+          <div class="bg-slate-900/30 rounded-xl p-3 text-center">
+            <div class="text-xs text-slate-400 mb-1">💧 Longest Loss Streak</div>
+            <div class="text-2xl font-bold text-rose-400" x-text="longestLossStreak"></div>
+          </div>
+        </div>
+        
+        <div class="bg-slate-900/30 rounded-xl p-3">
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-xs text-slate-400">📈 Variance Score</span>
+            <span class="text-xs font-mono" :class="varianceScore < 1.5 ? 'text-emerald-400' : (varianceScore < 3 ? 'text-amber-400' : 'text-rose-400')" x-text="varianceScore.toFixed(2)"></span>
+          </div>
+          <div class="w-full bg-slate-700 rounded-full h-1.5">
+            <div class="h-1.5 rounded-full transition-all duration-500" 
+                 :class="varianceScore < 1.5 ? 'bg-emerald-400' : (varianceScore < 3 ? 'bg-amber-400' : 'bg-rose-400')"
+                 :style="{ width: Math.min(100, (varianceScore / 5) * 100) + '%' }"></div>
+          </div>
+          <div class="text-xs text-slate-500 mt-2">
+            <span x-show="varianceScore < 1.5">✅ Low variance — results close to expected</span>
+            <span x-show="varianceScore >= 1.5 && varianceScore < 3">🌊 Moderate variance — normal range</span>
+            <span x-show="varianceScore >= 3">🎢 High variance — significant streaks</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONVERGENCE CHART -->
+    <div class="glass-panel rounded-2xl p-5 mb-6">
+      <div class="text-xs text-slate-500 font-mono mb-3 text-center md:text-left">📈 CONVERGENCE CHART</div>
+      
+      <!-- Mobile-friendly legend - dynamically shows only what's needed -->
+      <div class="chart-legend mb-4">
+        <div class="legend-item">
+          <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+          <span class="text-slate-300">Your Actual Results</span>
+        </div>
+        <div class="legend-item" x-show="probability !== 50">
+          <span class="w-3 h-3 border-2 border-amber-400 bg-transparent rounded-full"></span>
+          <span class="text-slate-300" x-text="probability + '%' + ' (Your Target)'"></span>
+        </div>
+        <div class="legend-item" x-show="probability !== 50">
+          <span class="w-3 h-3 border-2 border-emerald-400 bg-transparent rounded-full" style="border-color: #34d399;"></span>
+          <span class="text-slate-300">50% (True Random)</span>
+        </div>
+        <div class="legend-item" x-show="probability === 50">
+          <span class="w-3 h-3 border-2 border-amber-400 bg-transparent rounded-full"></span>
+          <span class="text-slate-300">50% Target (True Random)</span>
+        </div>
+      </div>
+      
+      <div class="bg-slate-900/40 rounded-xl p-2">
+        <canvas id="convergenceChart" width="900" height="220" class="w-full h-auto max-h-48 rounded-lg"></canvas>
+      </div>
+      
+      <!-- Clear description based on mode -->
+      <div class="mt-3 text-center text-xs text-slate-400">
+        <div x-show="probability === 50" class="inline-block px-2 py-1 bg-slate-800/50 rounded-lg">
+          🟢 Green line = your results &nbsp;|&nbsp; 🟡 Dashed line = 50% target (should converge here)
+        </div>
+        <div x-show="probability !== 50" class="inline-block px-2 py-1 bg-slate-800/50 rounded-lg">
+          🟢 Green line = your results &nbsp;|&nbsp; 🟡 Dashed = <span x-text="probability + '%'"></span> target &nbsp;|&nbsp; 🟢 Dashed = 50% baseline
+        </div>
+      </div>
+      <div class="mt-2 text-center text-xs text-slate-500">
+        Watch the green line approach your target. More trials = closer convergence.
+      </div>
+    </div>
+
+    <!-- History Visualization -->
+    <div class="glass-panel rounded-2xl p-5 mb-6">
+      <div class="flex justify-between items-center mb-3">
+        <div class="text-xs text-slate-500 font-mono">📋 RECENT TRIALS (last 60)</div>
+        <div class="text-[10px] text-slate-600">← older → newer</div>
+      </div>
+      <div class="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto custom-scroll p-2 bg-slate-900/30 rounded-xl">
+        <template x-for="(result, idx) in recentResults" :key="idx">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold transition-all"
+               :class="result === 1 ? 'bg-emerald-600/80 text-white border border-emerald-400' : 'bg-rose-600/80 text-white border border-rose-400'">
+            <span x-text="result === 1 ? 'W' : 'L'"></span>
+          </div>
+        </template>
+        <div x-show="recentResults.length === 0" class="text-slate-500 text-sm italic p-4 text-center w-full">
+          Run trials to see the sequence
+        </div>
+      </div>
+      <div class="mt-2 text-center text-xs text-slate-500">
+        <span class="inline-block px-2 py-1 bg-slate-800/50 rounded-lg">🟢 W = Win &nbsp;|&nbsp; 🔴 L = Loss</span>
+      </div>
+    </div>
+
+    <!-- Reflection Prompts -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+      <div class="glass-panel rounded-2xl p-4 border-l-2 border-amber-500/50">
+        <div class="text-xl mb-1">🤔</div>
+        <p class="text-xs text-slate-300">Try 50% vs 55%. <span class="text-amber-400">How many trials until you see the difference?</span></p>
+      </div>
+      <div class="glass-panel rounded-2xl p-4 border-l-2 border-emerald-500/50">
+        <div class="text-xl mb-1">🎲</div>
+        <p class="text-xs text-slate-300">Look at your longest streak. <span class="text-amber-400">Does higher probability create longer win streaks?</span></p>
+      </div>
+      <div class="glass-panel rounded-2xl p-4 border-l-2 border-rose-500/50">
+        <div class="text-xl mb-1">📊</div>
+        <p class="text-xs text-slate-300">Watch the green line. <span class="text-amber-400">What happens after 10,000 trials?</span></p>
+      </div>
+    </div>
+
+    <!-- Experiment Log -->
+    <div class="glass-panel rounded-2xl p-5">
+      <div class="flex items-center justify-between gap-2 mb-3 flex-wrap">
+        <div class="text-xs text-slate-500 font-mono">📝 EXPERIMENT LOG</div>
+        <button @click="shareResults()" class="text-xs text-amber-400 hover:text-amber-300 transition px-2 py-1 rounded-lg bg-amber-400/10">📋 Copy results</button>
+      </div>
+      
+      <div class="bg-slate-900/40 rounded-xl p-4">
+        <div class="space-y-2 text-sm">
+          <div class="flex justify-between border-b border-slate-700 pb-1">
+            <span class="text-slate-400">Target probability:</span>
+            <span class="text-amber-400 font-mono font-bold" x-text="probability + '%'"></span>
+          </div>
+          <div class="flex justify-between border-b border-slate-700 pb-1">
+            <span class="text-slate-400">Total trials:</span>
+            <span class="text-amber-400 font-mono" x-text="totalTrials.toLocaleString()"></span>
+          </div>
+          <div class="flex justify-between border-b border-slate-700 pb-1">
+            <span class="text-slate-400">Wins / Losses:</span>
+            <span class="font-mono"><span class="text-emerald-400" x-text="wins.toLocaleString()"></span> / <span class="text-rose-400" x-text="losses.toLocaleString()"></span></span>
+          </div>
+          <div class="flex justify-between border-b border-slate-700 pb-1">
+            <span class="text-slate-400">Actual win rate:</span>
+            <span class="font-mono" :class="actualWinRate > probability ? 'text-emerald-400' : 'text-rose-400'" x-text="actualWinRate.toFixed(2) + '%'"></span>
+          </div>
+          <div class="flex justify-between border-b border-slate-700 pb-1">
+            <span class="text-slate-400">Expected wins:</span>
+            <span class="text-amber-400 font-mono" x-text="expectedWins.toFixed(0)"></span>
+          </div>
+          <div class="flex justify-between border-b border-slate-700 pb-1">
+            <span class="text-slate-400">Deviation:</span>
+            <span class="font-mono" :class="Math.abs(deviationFromExpected) < 10 ? 'text-emerald-400' : 'text-amber-400'" x-text="deviationFromExpected.toLocaleString() + ' (' + Math.abs(deviationFromExpectedPct).toFixed(2) + '%)'"></span>
+          </div>
+          <div class="flex justify-between border-b border-slate-700 pb-1">
+            <span class="text-slate-400">Longest win streak:</span>
+            <span class="text-orange-400 font-mono font-bold" x-text="longestWinStreak"></span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">Variance score:</span>
+            <span class="font-mono" x-text="varianceScore.toFixed(2)"></span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="mt-3 text-center text-xs text-slate-500">
+        🔬 Adjust the probability slider. Run more trials. Compare results.
+      </div>
+    </div>
+
+    <div class="text-center mt-6 pb-4 text-xs text-slate-600">
+      The 50/50 Experiment — an open experiment in understanding randomness.
+    </div>
+  </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://michaelsboost.com/TailwindCSSMod/tailwind-mod.min.js"></script>
+    <script>
+function fiftyFiftyExperiment() {
+  return {
+    probability: 50,
+    history: [],
+    wins: 0,
+    losses: 0,
+    lastResult: null,
+    flipAnimating: false,
+    customAmount: 100,
+    
+    currentWinStreak: 0,
+    currentLossStreak: 0,
+    longestWinStreak: 0,
+    longestLossStreak: 0,
+    
+    get totalTrials() {
+      return this.wins + this.losses;
+    },
+    
+    get actualWinRate() {
+      return this.totalTrials === 0 ? 0 : (this.wins / this.totalTrials) * 100;
+    },
+    
+    get expectedWins() {
+      return this.totalTrials * (this.probability / 100);
+    },
+    
+    get deviationFromExpected() {
+      return this.wins - this.expectedWins;
+    },
+    
+    get deviationFromExpectedPct() {
+      return this.totalTrials === 0 ? 0 : (this.deviationFromExpected / this.totalTrials) * 100;
+    },
+    
+    get varianceScore() {
+      if (this.totalTrials === 0) return 0;
+      return Math.abs(this.deviationFromExpected) / Math.sqrt(this.totalTrials);
+    },
+    
+    get recentResults() {
+      return this.history.slice(-60).reverse();
+    },
+    
+    updateProbabilityFromInput() {
+      let val = this.probability;
+      if (isNaN(val)) val = 50;
+      if (val < 1) val = 1;
+      if (val > 99) val = 99;
+      this.probability = val;
+      this.resetExperiment();
+    },
+    
+    addResult(isWin) {
+      if (isWin) {
+        this.wins++;
+        this.history.push(1);
+        this.currentWinStreak++;
+        this.currentLossStreak = 0;
+        if (this.currentWinStreak > this.longestWinStreak) {
+          this.longestWinStreak = this.currentWinStreak;
+        }
+      } else {
+        this.losses++;
+        this.history.push(0);
+        this.currentLossStreak++;
+        this.currentWinStreak = 0;
+        if (this.currentLossStreak > this.longestLossStreak) {
+          this.longestLossStreak = this.currentLossStreak;
+        }
+      }
+    },
+    
+    runBatch(amount) {
+      if (this.flipAnimating) return;
+      if (isNaN(amount) || amount < 1) amount = 10;
+      if (amount > 100000) amount = 100000;
+      
+      this.flipAnimating = true;
+      
+      const outcomeBox = this.$refs.outcomeBox;
+      if (outcomeBox) outcomeBox.classList.add('outcome-flip');
+      
+      setTimeout(() => {
+        const prob = this.probability / 100;
+        let newWins = 0;
+        let newLosses = 0;
+        let newHistory = [...this.history];
+        let winStreak = this.currentWinStreak;
+        let lossStreak = this.currentLossStreak;
+        let maxWin = this.longestWinStreak;
+        let maxLoss = this.longestLossStreak;
+        
+        for (let i = 0; i < amount; i++) {
+          const isWin = Math.random() < prob;
+          if (isWin) {
+            newWins++;
+            newHistory.push(1);
+            winStreak++;
+            lossStreak = 0;
+            if (winStreak > maxWin) maxWin = winStreak;
+          } else {
+            newLosses++;
+            newHistory.push(0);
+            lossStreak++;
+            winStreak = 0;
+            if (lossStreak > maxLoss) maxLoss = lossStreak;
+          }
+        }
+        
+        this.wins += newWins;
+        this.losses += newLosses;
+        this.history = newHistory;
+        this.currentWinStreak = winStreak;
+        this.currentLossStreak = lossStreak;
+        this.longestWinStreak = maxWin;
+        this.longestLossStreak = maxLoss;
+        this.lastResult = newHistory[newHistory.length - 1];
+
+        if (outcomeBox) {
+          outcomeBox.classList.remove('outcome-flip');
+          outcomeBox.classList.add('result-pulse');
+          setTimeout(() => outcomeBox.classList.remove('result-pulse'), 500);
+        }
+        
+        this.updateChart();
+        this.flipAnimating = false;
+        
+        gsap.from('.glass-panel', { duration: 0.3, scale: 0.98, opacity: 0.9, clearProps: 'all' });
+      }, 300);
+    },
+    
+    resetExperiment() {
+      if (this.flipAnimating) return;
+      this.wins = 0;
+      this.losses = 0;
+      this.history = [];
+      this.currentWinStreak = 0;
+      this.currentLossStreak = 0;
+      this.longestWinStreak = 0;
+      this.longestLossStreak = 0;
+      this.lastResult = null;
+      this.updateChart();
+      gsap.to('.glass-panel', { duration: 0.3, scale: 0.98, yoyo: true, repeat: 1 });
+    },
+    
+    shareResults() {
+      const text = `50/50 EXPERIMENT RESULTS
+Target: ${this.probability}%
+Trials: ${this.totalTrials.toLocaleString()}
+Wins: ${this.wins.toLocaleString()} (${this.actualWinRate.toFixed(2)}%)
+Losses: ${this.losses.toLocaleString()} (${(100 - this.actualWinRate).toFixed(2)}%)
+Expected: ${this.expectedWins.toFixed(0)}
+Deviation: ${this.deviationFromExpected.toLocaleString()} (${Math.abs(this.deviationFromExpectedPct).toFixed(2)}%)
+Longest win streak: ${this.longestWinStreak}
+Variance: ${this.varianceScore.toFixed(2)}`;
+      
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          gsap.to('.glass-panel:last-child', { duration: 0.2, scale: 1.02, yoyo: true, repeat: 1 });
+        }).catch(() => {
+          alert('Copy failed. Select text manually.');
+        });
+      } else {
+        alert('Copy manually from the log above.');
+      }
+    },
+    
+    initExperiment() {
+      this.updateChart();
+      gsap.from('.glass-panel', {
+        duration: 0.5,
+        y: 20,
+        opacity: 0,
+        stagger: 0.08,
+        ease: 'power2.out'
+      });
+    },
+    
+    updateChart() {
+      const canvas = document.getElementById('convergenceChart');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      canvas.width = width;
+      canvas.height = height;
+      
+      ctx.clearRect(0, 0, width, height);
+      
+      if (this.history.length === 0) {
+        ctx.fillStyle = '#64748b';
+        ctx.font = '12px monospace';
+        ctx.fillText('← Run trials to see convergence →', width/2 - 130, height/2);
+        return;
+      }
+      
+      const total = this.history.length;
+      const maxPoints = Math.min(400, total);
+      let step = Math.max(1, Math.floor(total / maxPoints));
+      let points = [];
+      let winsSoFar = 0;
+      
+      for (let i = 0; i < total; i += step) {
+        const endIdx = Math.min(i + step, total);
+        for (let j = i; j < endIdx; j++) {
+          if (this.history[j] === 1) winsSoFar++;
+        }
+        points.push({ x: endIdx, y: (winsSoFar / endIdx) * 100 });
+      }
+      
+      const margin = { top: 35, right: 35, bottom: 45, left: 60 };
+      const plotWidth = width - margin.left - margin.right;
+      const plotHeight = height - margin.top - margin.bottom;
+      const maxX = total;
+      const minY = Math.max(20, Math.min(80, this.probability - 30));
+      const maxY = Math.min(80, Math.max(50, this.probability + 30));
+      
+      const getX = (xVal) => margin.left + (xVal / maxX) * plotWidth;
+      const getY = (yVal) => margin.top + plotHeight - ((yVal - minY) / (maxY - minY)) * plotHeight;
+      
+      // Draw 50% baseline ONLY if probability is NOT 50% (to avoid duplication)
+      if (this.probability !== 50) {
+        ctx.beginPath();
+        ctx.setLineDash([8, 6]);
+        ctx.strokeStyle = '#34d399';
+        ctx.lineWidth = 2;
+        const yBaseline = getY(50);
+        ctx.moveTo(margin.left, yBaseline);
+        ctx.lineTo(margin.left + plotWidth, yBaseline);
+        ctx.stroke();
+        ctx.fillStyle = '#34d399';
+        ctx.font = 'bold 10px monospace';
+        ctx.fillText('50% Baseline', margin.left + 8, yBaseline - 6);
+      }
+      
+      // Draw target probability line (always show this)
+      ctx.beginPath();
+      ctx.setLineDash([5, 5]);
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 2.5;
+      const yTarget = getY(this.probability);
+      ctx.moveTo(margin.left, yTarget);
+      ctx.lineTo(margin.left + plotWidth, yTarget);
+      ctx.stroke();
+      
+      // Label for target line
+      ctx.fillStyle = '#f59e0b';
+      ctx.font = 'bold 10px monospace';
+      if (this.probability === 50) {
+        ctx.fillText(`50% Target (True Random)`, margin.left + 8, yTarget + 14);
+      } else {
+        ctx.fillText(`${this.probability}% Target`, margin.left + 8, yTarget + 14);
+      }
+      ctx.setLineDash([]);
+      
+      // Actual data line
+      ctx.beginPath();
+      ctx.strokeStyle = '#10b981';
+      ctx.lineWidth = 3;
+      let first = true;
+      for (let p of points) {
+        const xCoord = getX(p.x);
+        const yCoord = getY(p.y);
+        if (first) {
+          ctx.moveTo(xCoord, yCoord);
+          first = false;
+        } else {
+          ctx.lineTo(xCoord, yCoord);
+        }
+      }
+      ctx.stroke();
+      
+      // Add dots at data points
+      for (let p of points.slice(-30)) {
+        ctx.beginPath();
+        ctx.fillStyle = '#10b981';
+        ctx.arc(getX(p.x), getY(p.y), 3, 0, 2*Math.PI);
+        ctx.fill();
+      }
+      
+      // Current marker
+      const currentY = this.actualWinRate;
+      if (currentY >= minY && currentY <= maxY) {
+        ctx.beginPath();
+        ctx.fillStyle = '#ffffff';
+        ctx.arc(getX(total), getY(currentY), 7, 0, 2*Math.PI);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.strokeStyle = '#10b981';
+        ctx.lineWidth = 2.5;
+        ctx.arc(getX(total), getY(currentY), 7, 0, 2*Math.PI);
+        ctx.stroke();
+        ctx.fillStyle = '#facc15';
+        ctx.font = 'bold 10px monospace';
+        ctx.fillText(`Now: ${currentY.toFixed(1)}%`, getX(total) + 10, getY(currentY) - 5);
+      }
+      
+      // Axes
+      ctx.beginPath();
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 1.5;
+      ctx.moveTo(margin.left, margin.top);
+      ctx.lineTo(margin.left, margin.top + plotHeight);
+      ctx.lineTo(margin.left + plotWidth, margin.top + plotHeight);
+      ctx.stroke();
+      
+      ctx.fillStyle = '#64748b';
+      ctx.font = '9px monospace';
+      ctx.fillText('Number of Trials →', margin.left + plotWidth - 80, margin.top + plotHeight + 20);
+      
+      ctx.save();
+      ctx.translate(20, margin.top + plotHeight/2);
+      ctx.rotate(-Math.PI/2);
+      ctx.fillStyle = '#64748b';
+      ctx.font = '9px monospace';
+      ctx.fillText('Win Percentage (%)', -35, 0);
+      ctx.restore();
+    }
+  };
+}
+
+window.addEventListener('resize', () => {
+  if (window._fiftyFiftyExperiment) setTimeout(() => window._fiftyFiftyExperiment.updateChart(), 100);
+});
+
+document.addEventListener('alpine:init', () => {
+  Alpine.data('fiftyFiftyExperiment', fiftyFiftyExperiment);
+});
+
+setTimeout(() => {
+  const el = document.querySelector('[x-data]');
+  if (el && el._x_dataStack) window._fiftyFiftyExperiment = el._x_dataStack[0];
+}, 200);
+
+</script>
+  </body>
+</html>
