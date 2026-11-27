@@ -2,7 +2,7 @@
 
 _An interactive probability simulator for exploring randomness, streaks, and statistical convergence._
 
-![5050](https://raw.githubusercontent.com/michaelsboost/5050/main/imgs/screenshot.png)
+![5050](imgs/promo.png)
 
 [![MIT License](https://img.shields.io/github/license/michaelsboost/5050)](LICENSE) [![GitHub Stars](https://img.shields.io/github/stars/michaelsboost/5050)](https://github.com/michaelsboost/5050/stargazers) [![GitHub Issues](https://img.shields.io/github/issues/michaelsboost/5050)](https://github.com/michaelsboost/5050/issues)
 
